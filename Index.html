@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Belated Birthday, Maneek! 💖🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #ffe4ef;
+      --bg-bottom: #fff6fa;
+      --card: #ffffff;
+      --text: #593344;
+      --muted: #8c6375;
+      --pink: #ff6fa5;
+      --pink-shadow: #dc4880;
+      --pink-hover: #ff5796;
+      --cream: #fff0f6;
+      --cream-shadow: #f0d0de;
+      --note-bg: #fff5f9;
+      --note-border: #ffc4dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-float {
+      position: fixed;
+      font-size: 1.5rem;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatUp 7s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(10deg); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 32px;
+      padding: 40px 28px 36px;
+      text-align: center;
+      border: 4px solid #ffd1e3;
+      box-shadow: 0 20px 45px rgba(255, 111, 165, 0.18);
+      position: relative;
+      z-index: 2;
+    }
+
+    .mascot {
+      font-size: 4.2rem;
+      display: inline-block;
+      margin-bottom: 8px;
+      animation: wobble 2.2s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff0f6;
+      color: #dc4880;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #4a2435;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: "Fredoka", sans-serif;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    #forgive-btn {
+      background: var(--pink);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--pink-shadow);
+    }
+
+    #forgive-btn:hover {
+      background: var(--pink-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--pink-shadow);
+    }
+
+    #forgive-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--pink-shadow);
+    }
+
+    #mad-btn {
+      background: var(--cream);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--cream-shadow);
+    }
+
+    #mad-btn:hover {
+      background: #ffe3ef;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--cream-shadow);
+    }
+
+    #mad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--cream-shadow);
+    }
+
+    .note-trigger {
+      margin-top: 20px;
+    }
+
+    #note-btn {
+      background: #fff8fb;
+      color: #dc4880;
+      border: 2px dashed var(--note-border);
+      padding: 10px 20px;
+      font-size: 0.95rem;
+    }
+
+    #note-btn:hover {
+      background: #ffeef5;
+      transform: translateY(-1px);
+    }
+
+    .personal-note {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--note-bg);
+      border: 2px solid var(--note-border);
+      color: #593344;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      text-align: left;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .personal-note.visible {
+      display: block;
+    }
+
+    .personal-note strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #dc4880;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .response {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #dc4880;
+      min-height: 1.5em;
+      line-height: 1.4;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 1.4rem;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) rotate(540deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-float" style="top: 12%; left: 10%; animation-delay: 0s;">🌸</div>
+  <div class="bg-float" style="top: 20%; right: 12%; animation-delay: 1.5s;">✨</div>
+  <div class="bg-float" style="bottom: 18%; left: 14%; animation-delay: 3s;">🍓</div>
+  <div class="bg-float" style="bottom: 15%; right: 10%; animation-delay: 2s;">💖</div>
+
+  <main class="card">
+    <div id="mascot" class="mascot" aria-hidden="true">🧸</div>
+    <div><span class="badge">✨ For Maneek ✨</span></div>
+    <h1>Sorry I'm late, Maneek!<br>Happy Birthday!! 🎂</h1>
+    <p id="subtext">I brought virtual cake, ribbons, and a million apologies! Hope your day was super sweet 💕</p>
+
+    <div class="actions">
+      <button id="forgive-btn" type="button">I forgive you 💖</button>
+      <button id="mad-btn" type="button">Still mad 😤</button>
+    </div>
+
+    <div class="note-trigger">
+      <button id="note-btn" type="button" aria-expanded="false" aria-controls="personal-note">
+        Read my personal note 💌
+      </button>
+    </div>
+
+    <div id="personal-note" class="personal-note" role="region" aria-label="Personal note for Maneek">
+      <strong>A little note for you, Maneek:</strong>
+      Even though I'm late wishing you, I'm really glad you're in my life. Here's to more laughs, sweet treats, and a great year ahead! 🌸💖
+    </div>
+
+    <div id="response" class="response" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const forgiveBtn = document.getElementById("forgive-btn");
+    const madBtn = document.getElementById("mad-btn");
+    const noteBtn = document.getElementById("note-btn");
+    const personalNote = document.getElementById("personal-note");
+    const responseEl = document.getElementById("response");
+    const mascot = document.getElementById("mascot");
+    const subtext = document.getElementById("subtext");
+
+    let madClicks = 0;
+    const madReplies = [
+      "Fair enough, Maneek 🥺 Dessert and coffee are officially on me!",
+      "Okay, still mad is valid—extra cake coming right up 🍰💕",
+      "I'll keep trying until you smile, Maneek! 🌸✨"
+    ];
+
+    function launchCuteConfetti() {
+      const items = ["💖", "🎂", "🌸", "✨", "🍓", "🎀", "🧸"];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.textContent = items[Math.floor(Math.random() * items.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.fontSize = (Math.random() * 14 + 16) + "px";
+        piece.style.animationDuration = (Math.random() * 2 + 2.2) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    noteBtn.addEventListener("click", () => {
+      const isOpen = personalNote.classList.toggle("visible");
+      noteBtn.setAttribute("aria-expanded", String(isOpen));
+      noteBtn.textContent = isOpen ? "Hide personal note 💌" : "Read my personal note 💌";
+    });
+
+    forgiveBtn.addEventListener("click", () => {
+      mascot.textContent = "🥳";
+      subtext.textContent = "Yay!! Wishing you the happiest year ahead, Maneek 💕";
+      responseEl.textContent = "Phew!! Sweet treats are on me soon, Maneek! 🍰✨";
+      launchCuteConfetti();
+    });
+
+    madBtn.addEventListener("click", () => {
+      mascot.textContent = "🥺";
+      responseEl.textContent = madReplies[madClicks % madReplies.length];
+      madClicks++;
+    });
+  </script>
+</body>
+</html>
