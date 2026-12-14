@@ -112,6 +112,7 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
+      min-height: 54px;
     }
 
     button {
@@ -146,17 +147,8 @@
       background: var(--cream);
       color: var(--text);
       box-shadow: 0 5px 0 var(--cream-shadow);
-    }
-
-    #mad-btn:hover {
-      background: #ffe3ef;
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--cream-shadow);
-    }
-
-    #mad-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--cream-shadow);
+      z-index: 20;
+      touch-action: manipulation;
     }
 
     .note-trigger {
@@ -277,12 +269,41 @@
     const mascot = document.getElementById("mascot");
     const subtext = document.getElementById("subtext");
 
-    let madClicks = 0;
-    const madReplies = [
-      "Fair enough, Maneek 🥺 Dessert and coffee are officially on me!",
-      "Okay, still mad is valid—extra cake coming right up 🍰💕",
-      "I'll keep trying until you smile, Maneek! 🌸✨"
+    const pleas = [
+      "Wait nooo Maneek 🥺",
+      "I'll buy you cake! 🍰",
+      "Pretty please? 🌸",
+      "Too slow! 💨",
+      "Click the pink one! 💖",
+      "Don't stay mad!! 😭"
     ];
+    let pleaIndex = 0;
+
+    function dodgeButton() {
+      const padding = 20;
+      const btnWidth = madBtn.offsetWidth || 130;
+      const btnHeight = madBtn.offsetHeight || 48;
+      const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+      const randomX = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+      const randomY = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+
+      madBtn.style.position = "fixed";
+      madBtn.style.left = randomX + "px";
+      madBtn.style.top = randomY + "px";
+
+      madBtn.textContent = pleas[pleaIndex % pleas.length];
+      pleaIndex++;
+      mascot.textContent = "🥺";
+    }
+
+    madBtn.addEventListener("mouseenter", dodgeButton);
+    madBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeButton();
+    }, { passive: false });
+    madBtn.addEventListener("click", dodgeButton);
 
     function launchCuteConfetti() {
       const items = ["💖", "🎂", "🌸", "✨", "🍓", "🎀", "🧸"];
@@ -308,13 +329,8 @@
       mascot.textContent = "🥳";
       subtext.textContent = "Yay!! Wishing you the happiest year ahead, Maneek 💕";
       responseEl.textContent = "Phew!! Sweet treats are on me soon, Maneek! 🍰✨";
+      madBtn.style.display = "none";
       launchCuteConfetti();
-    });
-
-    madBtn.addEventListener("click", () => {
-      mascot.textContent = "🥺";
-      responseEl.textContent = madReplies[madClicks % madReplies.length];
-      madClicks++;
     });
   </script>
 </body>
